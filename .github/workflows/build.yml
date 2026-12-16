@@ -267,6 +267,7 @@ jobs:
       - name: Send rejected patches to Telegram
         if: always()
         run: |
+          if [ -z "${{ secrets.rej_BOT_TOKEN }}" ]; then echo "Telegram secrets not configured, skipping."; exit 0; fi
           if [ -d "rejected-patches-${{ matrix.name }}" ] && [ "$(find rejected-patches-${{ matrix.name }} -type f | wc -l)" -gt 0 ]; then
             for file in rejected-patches-${{ matrix.name }}/*; do
               if [ -f "$file" ]; then
@@ -370,7 +371,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          [[ -n "$BOT_TOKEN" ]] || { echo "::error::BOT_TOKEN is not set"; exit 1; }
+          [[ -n "$BOT_TOKEN" ]] || { echo "Telegram secrets not configured, skipping."; exit 0; }
           [[ -n "$CHAT_ID" ]] || { echo "::error::CHAT_ID is not set"; exit 1; }
           [[ -n "$TOPIC_ID" ]] || { echo "::error::TOPIC_ID is not set"; exit 1; }
 
