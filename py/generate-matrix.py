@@ -29,7 +29,8 @@ BUILD_CONFIGS: Dict[str, List[Dict[str, Any]]] = {
 		config(name="Vanilla+NoLTO", KSU="vnlto")
 	],
 	"BUILD_KSU": [
-		config(name="KSU", KSU="KSU")
+		config(name="KSU", KSU="KSU"),
+		config(name="KSUN", KSU="KSUN")
 	],
 	"BUILD_KSU_SUSFS": [
 		config(name="KSU+SUSFS", KSU="KSU", KSU_SUSFS="true"),
@@ -37,7 +38,9 @@ BUILD_CONFIGS: Dict[str, List[Dict[str, Any]]] = {
 		config(name="BSU+SUSFS", KSU="BSU", KSU_SUSFS="true"),
 		config(name="Compat+BSU+SUSFS", KSU="BSU", KSU_COMPAT="true", KSU_SUSFS="true"),
 		config(name="Compat+NoDS+KSU+SUSFS", KSU="KSU", KSU_COMPAT="true", KSU_SUSFS="true", No_DS="true"),
-		config(name="Compat+NoDS+BSU+SUSFS", KSU="BSU", KSU_COMPAT="true", KSU_SUSFS="true", No_DS="true")
+		config(name="Compat+NoDS+BSU+SUSFS", KSU="BSU", KSU_COMPAT="true", KSU_SUSFS="true", No_DS="true"),
+		config(name="KSUN+SUSFS", KSU="KSUN", KSU_SUSFS="true"),
+		config(name="Compat+KSUN+SUSFS", KSU="KSUN", KSU_COMPAT="true", KSU_SUSFS="true")
 	]
 }
 
